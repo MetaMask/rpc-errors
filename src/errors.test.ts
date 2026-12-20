@@ -1,7 +1,6 @@
-import { describe, expect, it } from 'vitest';
 import { assert, isPlainObject } from '@metamask/utils';
+import { describe, expect, it } from 'vitest';
 
-import { rpcErrors, providerErrors, errorCodes } from './index.js';
 import {
   dummyData,
   dummyDataWithCause,
@@ -10,6 +9,7 @@ import {
   SERVER_ERROR_CODE,
   CUSTOM_ERROR_CODE,
 } from './__fixtures__/index.js';
+import { rpcErrors, providerErrors, errorCodes } from './index.js';
 import { getMessageFromCode, JSON_RPC_SERVER_ERROR_MESSAGE } from './utils.js';
 
 describe('rpcErrors.invalidInput', () => {

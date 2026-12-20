@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { errorCodes, rpcErrors } from './index.js';
+
 import {
   invalidError0,
   invalidError1,
@@ -17,6 +17,7 @@ import {
   dummyMessage,
   dummyData,
 } from './__fixtures__/index.js';
+import { errorCodes, rpcErrors } from './index.js';
 import { dataHasCause, getMessageFromCode, serializeError } from './utils.js';
 
 const rpcCodes = errorCodes.rpc;
