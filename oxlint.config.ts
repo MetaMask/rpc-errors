@@ -7,7 +7,13 @@ import vitest from '@metamask/oxlint-config-vitest';
 export default createConfig({
   extends: [base],
 
-  ignorePatterns: ['**/coverage/**', '**/dist/**', '**/docs/**', '.yarn/**'],
+  ignorePatterns: [
+    '**/coverage/**',
+    '**/dist/**',
+    '**/docs/**',
+    '.yarn/**',
+    'lavamoat/**',
+  ],
 
   options: {
     typeAware: true,
@@ -25,6 +31,11 @@ export default createConfig({
       rules: {
         'import/unambiguous': 'off',
       },
+    },
+
+    {
+      files: ['.github/**', 'yarn.config.cjs', '**/scripts/**'],
+      extends: [nodejs],
     },
 
     {

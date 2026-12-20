@@ -14,5 +14,5 @@
     "target": "ES2022",
     "types": ["node"]
   },
-  "include": ["./src", "./vitest.config.mts"]
+  "include": ["./scripts", "./src", "./vitest.config.mts"]
 }
