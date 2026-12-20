@@ -428,7 +428,7 @@ __metadata:
     fast-safe-stringify: "npm:^2.1.1"
     oxfmt: "npm:^0.72.0"
     oxlint: "npm:^1.98.0"
-    oxlint-tsgolint: "npm:^7.1.2000"
+    oxlint-tsgolint: "npm:^7.0.2002"
     rimraf: "npm:^6.1.4"
     typedoc: "npm:^0.28.20"
     typescript: "npm:@typescript/typescript6@^6.0.2"
@@ -3690,7 +3690,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"oxlint-tsgolint@npm:^7.1.2000":
+"oxlint-tsgolint@npm:^7.0.2002":
   version: 7.1.2000
   resolution: "oxlint-tsgolint@npm:7.1.2000"
   dependencies:
