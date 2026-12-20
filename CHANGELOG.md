@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Export the `CustomErrorArg`, `EthereumErrorOptions`, `JsonRpcErrorsArg` and `ServerErrorOptions` types, which the error factories take as arguments ([#PR_DOCS](https://github.com/MetaMask/rpc-errors/pull/PR_DOCS))
+
 ### Changed
 
 - **BREAKING:** Drop support for Node.js v18, v20 and v23; require `^22.14.0 || ^24 || ^26` ([#186](https://github.com/MetaMask/rpc-errors/pull/186))

@@ -3,5 +3,18 @@
   "tsconfig": "./tsconfig.build.json",
   "excludePrivate": true,
   "hideGenerator": true,
+  "validation": {
+    "notDocumented": true
+  },
+  "requiredToBeDocumented": [
+    "Accessor",
+    "Class",
+    "Constructor",
+    "Function",
+    "Interface",
+    "Method",
+    "TypeAlias"
+  ],
+  "treatValidationWarningsAsErrors": true,
   "out": "docs"
 }
