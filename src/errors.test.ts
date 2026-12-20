@@ -1,4 +1,4 @@
-import { assert, isPlainObject } from '@metamask/utils';
+import { assert, isPlainObject } from '@metamask/type-utils';
 import { describe, expect, it } from 'vitest';
 
 import {

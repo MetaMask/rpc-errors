@@ -61,7 +61,8 @@
     "test:watch": "vitest --watch"
   },
   "dependencies": {
-    "@metamask/utils": "^11.4.2",
+    "@metamask/type-utils": "^0.1.0",
+    "@metamask/utils": "^12.1.0",
     "fast-safe-stringify": "^2.1.1"
   },
   "devDependencies": {
