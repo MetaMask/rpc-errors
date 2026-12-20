@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
-- **BREAKING:** Drop CommonJS support ([#PR_ESM](https://github.com/MetaMask/rpc-errors/pull/PR_ESM))
+- **BREAKING:** Drop CommonJS support ([#177](https://github.com/MetaMask/rpc-errors/pull/177))
   - This package is now ESM-only, but can still be used in CommonJS projects via `require(esm)` in Node.js 22 and later.
 
 ## [7.0.3]
