@@ -3,10 +3,10 @@ import type {
   JsonRpcError as SerializedJsonRpcError,
 } from '@metamask/utils';
 import { hasProperty, isPlainObject } from '@metamask/utils';
-import safeStringify from 'fast-safe-stringify';
+import fastSafeStringify from 'fast-safe-stringify';
 
-import type { OptionalDataWithOptionalCause } from './utils';
-import { dataHasCause, serializeCause } from './utils';
+import type { OptionalDataWithOptionalCause } from './utils.js';
+import { dataHasCause, serializeCause } from './utils.js';
 
 export type { SerializedJsonRpcError };
 
@@ -19,12 +19,11 @@ export type { SerializedJsonRpcError };
 export class JsonRpcError<
   Data extends OptionalDataWithOptionalCause,
 > extends Error {
-  // The `cause` definition can be removed when tsconfig lib and/or target have changed to >=es2022
-  public cause?: unknown;
-
   public code: number;
 
-  public data?: Data;
+  // `declare` keeps `data` from being defined as an own property when it is
+  // not passed, since class fields use define semantics with ES2022.
+  declare public data?: Data;
 
   constructor(code: number, message: string, data?: Data) {
     if (!Number.isInteger(code)) {
@@ -36,7 +35,6 @@ export class JsonRpcError<
     }
 
     if (dataHasCause(data)) {
-      // @ts-expect-error - Error class does accept options argument depending on runtime, but types are mapping to oldest supported
       super(message, { cause: data.cause });
 
       // Browser backwards-compatibility fallback
@@ -90,7 +88,9 @@ export class JsonRpcError<
    * @returns A string representation of the serialized error.
    */
   toString(): string {
-    return safeStringify(this.serialize(), stringifyReplacer, 2);
+    // `fast-safe-stringify` is CommonJS only, so the default import is its
+    // `module.exports`. The package sets `default` to the same function.
+    return fastSafeStringify.default(this.serialize(), stringifyReplacer, 2);
   }
 }
 

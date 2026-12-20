@@ -1,4 +1,4 @@
-import { rpcErrors } from '..';
+import { rpcErrors } from '../index.js';
 
 export const dummyMessage = 'baz';
 export const dummyData = { foo: 'bar' };

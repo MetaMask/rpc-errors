@@ -1,6 +1,7 @@
+import { describe, expect, it } from 'vitest';
 import { assert, isPlainObject } from '@metamask/utils';
 
-import { rpcErrors, providerErrors, errorCodes } from '.';
+import { rpcErrors, providerErrors, errorCodes } from './index.js';
 import {
   dummyData,
   dummyDataWithCause,
@@ -8,8 +9,8 @@ import {
   CUSTOM_ERROR_MESSAGE,
   SERVER_ERROR_CODE,
   CUSTOM_ERROR_CODE,
-} from './__fixtures__';
-import { getMessageFromCode, JSON_RPC_SERVER_ERROR_MESSAGE } from './utils';
+} from './__fixtures__/index.js';
+import { getMessageFromCode, JSON_RPC_SERVER_ERROR_MESSAGE } from './utils.js';
 
 describe('rpcErrors.invalidInput', () => {
   it('accepts a single string argument where appropriate', () => {
@@ -46,6 +47,23 @@ describe('custom provider error options', () => {
     expect(() => {
       providerErrors.custom({ code: 4009, message: '' });
     }).toThrow('"message" must be a nonempty string');
+  });
+});
+
+describe('error options', () => {
+  it('ignores an array argument', () => {
+    // @ts-expect-error Invalid input
+    const error = rpcErrors.invalidInput(['foo']);
+
+    expect(error.message).toBe(getMessageFromCode(errorCodes.rpc.invalidInput));
+    expect(error.data).toBeUndefined();
+  });
+
+  it('throws if the message is not a string', () => {
+    expect(() => {
+      // @ts-expect-error Invalid input
+      rpcErrors.invalidInput({ message: 2 });
+    }).toThrow('Must specify string message.');
   });
 });
 

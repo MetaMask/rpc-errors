@@ -10,7 +10,7 @@ import {
   isJsonRpcError,
 } from '@metamask/utils';
 
-import { errorCodes, errorValues } from './error-constants';
+import { errorCodes, errorValues } from './error-constants.js';
 
 /**
  * A data object, that must be either:
