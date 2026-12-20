@@ -3,19 +3,33 @@ import { errorCodes } from './error-constants.js';
 import type { OptionalDataWithOptionalCause } from './utils.js';
 import { getMessageFromCode } from './utils.js';
 
-type EthereumErrorOptions<Data extends OptionalDataWithOptionalCause> = {
+/**
+ * The options of an error, with an optional message and data.
+ */
+export type EthereumErrorOptions<Data extends OptionalDataWithOptionalCause> = {
   message?: string;
   data?: Data;
 };
 
-type ServerErrorOptions<Data extends OptionalDataWithOptionalCause> = {
+/**
+ * The options of a JSON-RPC server error, with a code in the
+ * `-32099 <= code <= -32005` range.
+ */
+export type ServerErrorOptions<Data extends OptionalDataWithOptionalCause> = {
   code: number;
 } & EthereumErrorOptions<Data>;
 
-type CustomErrorArg<Data extends OptionalDataWithOptionalCause> =
+/**
+ * The options of a custom Ethereum provider error, with a code in the
+ * `1000 <= code <= 4999` range.
+ */
+export type CustomErrorArg<Data extends OptionalDataWithOptionalCause> =
   ServerErrorOptions<Data>;
 
-type JsonRpcErrorsArg<Data extends OptionalDataWithOptionalCause> =
+/**
+ * The argument of an error factory: an error message, or an options bag.
+ */
+export type JsonRpcErrorsArg<Data extends OptionalDataWithOptionalCause> =
   | EthereumErrorOptions<Data>
   | string;
 

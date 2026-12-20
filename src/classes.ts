@@ -25,6 +25,14 @@ export class JsonRpcError<
   // not passed, since class fields use define semantics with ES2022.
   declare public data?: Data;
 
+  /**
+   * Create a JSON-RPC error.
+   *
+   * @param code - The JSON-RPC error code. Must be an integer.
+   * @param message - The JSON-RPC error message. Must be a non-empty string.
+   * @param data - Optional data to include in the error. If it has a `cause`,
+   * the cause is also set on the error.
+   */
   constructor(code: number, message: string, data?: Data) {
     if (!Number.isInteger(code)) {
       throw new Error('"code" must be an integer.');
