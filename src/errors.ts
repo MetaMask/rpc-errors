@@ -28,7 +28,7 @@ export const rpcErrors = {
    */
   parse: <Data extends OptionalDataWithOptionalCause>(
     arg?: JsonRpcErrorsArg<Data>,
-  ) => getJsonRpcError(errorCodes.rpc.parse, arg),
+  ): JsonRpcError<Data> => getJsonRpcError(errorCodes.rpc.parse, arg),
 
   /**
    * Get a JSON RPC 2.0 Invalid Request (-32600) error.
@@ -38,7 +38,7 @@ export const rpcErrors = {
    */
   invalidRequest: <Data extends OptionalDataWithOptionalCause>(
     arg?: JsonRpcErrorsArg<Data>,
-  ) => getJsonRpcError(errorCodes.rpc.invalidRequest, arg),
+  ): JsonRpcError<Data> => getJsonRpcError(errorCodes.rpc.invalidRequest, arg),
 
   /**
    * Get a JSON RPC 2.0 Invalid Params (-32602) error.
@@ -48,7 +48,7 @@ export const rpcErrors = {
    */
   invalidParams: <Data extends OptionalDataWithOptionalCause>(
     arg?: JsonRpcErrorsArg<Data>,
-  ) => getJsonRpcError(errorCodes.rpc.invalidParams, arg),
+  ): JsonRpcError<Data> => getJsonRpcError(errorCodes.rpc.invalidParams, arg),
 
   /**
    * Get a JSON RPC 2.0 Method Not Found (-32601) error.
@@ -58,7 +58,7 @@ export const rpcErrors = {
    */
   methodNotFound: <Data extends OptionalDataWithOptionalCause>(
     arg?: JsonRpcErrorsArg<Data>,
-  ) => getJsonRpcError(errorCodes.rpc.methodNotFound, arg),
+  ): JsonRpcError<Data> => getJsonRpcError(errorCodes.rpc.methodNotFound, arg),
 
   /**
    * Get a JSON RPC 2.0 Internal (-32603) error.
@@ -68,7 +68,7 @@ export const rpcErrors = {
    */
   internal: <Data extends OptionalDataWithOptionalCause>(
     arg?: JsonRpcErrorsArg<Data>,
-  ) => getJsonRpcError(errorCodes.rpc.internal, arg),
+  ): JsonRpcError<Data> => getJsonRpcError(errorCodes.rpc.internal, arg),
 
   /**
    * Get a JSON RPC 2.0 Server error.
@@ -80,7 +80,7 @@ export const rpcErrors = {
    */
   server: <Data extends OptionalDataWithOptionalCause>(
     opts: ServerErrorOptions<Data>,
-  ) => {
+  ): JsonRpcError<Data> => {
     if (!opts || typeof opts !== 'object' || Array.isArray(opts)) {
       throw new Error(
         'Ethereum RPC Server errors must provide single object argument.',
@@ -103,7 +103,7 @@ export const rpcErrors = {
    */
   invalidInput: <Data extends OptionalDataWithOptionalCause>(
     arg?: JsonRpcErrorsArg<Data>,
-  ) => getJsonRpcError(errorCodes.rpc.invalidInput, arg),
+  ): JsonRpcError<Data> => getJsonRpcError(errorCodes.rpc.invalidInput, arg),
 
   /**
    * Get an Ethereum JSON RPC Resource Not Found (-32001) error.
@@ -113,7 +113,8 @@ export const rpcErrors = {
    */
   resourceNotFound: <Data extends OptionalDataWithOptionalCause>(
     arg?: JsonRpcErrorsArg<Data>,
-  ) => getJsonRpcError(errorCodes.rpc.resourceNotFound, arg),
+  ): JsonRpcError<Data> =>
+    getJsonRpcError(errorCodes.rpc.resourceNotFound, arg),
 
   /**
    * Get an Ethereum JSON RPC Resource Unavailable (-32002) error.
@@ -123,7 +124,8 @@ export const rpcErrors = {
    */
   resourceUnavailable: <Data extends OptionalDataWithOptionalCause>(
     arg?: JsonRpcErrorsArg<Data>,
-  ) => getJsonRpcError(errorCodes.rpc.resourceUnavailable, arg),
+  ): JsonRpcError<Data> =>
+    getJsonRpcError(errorCodes.rpc.resourceUnavailable, arg),
 
   /**
    * Get an Ethereum JSON RPC Transaction Rejected (-32003) error.
@@ -133,7 +135,8 @@ export const rpcErrors = {
    */
   transactionRejected: <Data extends OptionalDataWithOptionalCause>(
     arg?: JsonRpcErrorsArg<Data>,
-  ) => getJsonRpcError(errorCodes.rpc.transactionRejected, arg),
+  ): JsonRpcError<Data> =>
+    getJsonRpcError(errorCodes.rpc.transactionRejected, arg),
 
   /**
    * Get an Ethereum JSON RPC Method Not Supported (-32004) error.
@@ -143,7 +146,8 @@ export const rpcErrors = {
    */
   methodNotSupported: <Data extends OptionalDataWithOptionalCause>(
     arg?: JsonRpcErrorsArg<Data>,
-  ) => getJsonRpcError(errorCodes.rpc.methodNotSupported, arg),
+  ): JsonRpcError<Data> =>
+    getJsonRpcError(errorCodes.rpc.methodNotSupported, arg),
 
   /**
    * Get an Ethereum JSON RPC Limit Exceeded (-32005) error.
@@ -153,7 +157,7 @@ export const rpcErrors = {
    */
   limitExceeded: <Data extends OptionalDataWithOptionalCause>(
     arg?: JsonRpcErrorsArg<Data>,
-  ) => getJsonRpcError(errorCodes.rpc.limitExceeded, arg),
+  ): JsonRpcError<Data> => getJsonRpcError(errorCodes.rpc.limitExceeded, arg),
 };
 
 export const providerErrors = {
@@ -165,7 +169,7 @@ export const providerErrors = {
    */
   userRejectedRequest: <Data extends OptionalDataWithOptionalCause>(
     arg?: JsonRpcErrorsArg<Data>,
-  ) => {
+  ): EthereumProviderError<Data> => {
     return getEthProviderError(errorCodes.provider.userRejectedRequest, arg);
   },
 
@@ -177,7 +181,7 @@ export const providerErrors = {
    */
   unauthorized: <Data extends OptionalDataWithOptionalCause>(
     arg?: JsonRpcErrorsArg<Data>,
-  ) => {
+  ): EthereumProviderError<Data> => {
     return getEthProviderError(errorCodes.provider.unauthorized, arg);
   },
 
@@ -189,7 +193,7 @@ export const providerErrors = {
    */
   unsupportedMethod: <Data extends OptionalDataWithOptionalCause>(
     arg?: JsonRpcErrorsArg<Data>,
-  ) => {
+  ): EthereumProviderError<Data> => {
     return getEthProviderError(errorCodes.provider.unsupportedMethod, arg);
   },
 
@@ -201,7 +205,7 @@ export const providerErrors = {
    */
   disconnected: <Data extends OptionalDataWithOptionalCause>(
     arg?: JsonRpcErrorsArg<Data>,
-  ) => {
+  ): EthereumProviderError<Data> => {
     return getEthProviderError(errorCodes.provider.disconnected, arg);
   },
 
@@ -213,7 +217,7 @@ export const providerErrors = {
    */
   chainDisconnected: <Data extends OptionalDataWithOptionalCause>(
     arg?: JsonRpcErrorsArg<Data>,
-  ) => {
+  ): EthereumProviderError<Data> => {
     return getEthProviderError(errorCodes.provider.chainDisconnected, arg);
   },
 
@@ -225,7 +229,7 @@ export const providerErrors = {
    */
   custom: <Data extends OptionalDataWithOptionalCause>(
     opts: CustomErrorArg<Data>,
-  ) => {
+  ): EthereumProviderError<Data> => {
     if (!opts || typeof opts !== 'object' || Array.isArray(opts)) {
       throw new Error(
         'Ethereum Provider custom errors must provide single object argument.',

@@ -41,7 +41,7 @@ describe('JsonRpcError', () => {
       data.self = data;
       const error = new JsonRpcError(-32000, 'foo', data);
 
-      expect(JSON.parse(error.toString()).data).toStrictEqual({
+      expect(JSON.parse(error.toString())).toHaveProperty('data', {
         foo: 'bar',
         cause: null,
       });

@@ -141,12 +141,7 @@ function buildError(
   shouldPreserveMessage: boolean,
 ): SerializedJsonRpcError {
   // If an error specifies a `serialize` function, we call it and return the result.
-  if (
-    error &&
-    typeof error === 'object' &&
-    'serialize' in error &&
-    typeof error.serialize === 'function'
-  ) {
+  if (hasSerializeMethod(error)) {
     return error.serialize();
   }
 
@@ -254,4 +249,21 @@ export function dataHasCause(data: unknown): data is {
   cause: object;
 } {
   return isObject(data) && hasProperty(data, 'cause') && isObject(data.cause);
+}
+
+/**
+ * Check if the given error has a `serialize` method, like `JsonRpcError`.
+ *
+ * @param error - The error to check.
+ * @returns Whether the error has a `serialize` method.
+ */
+function hasSerializeMethod(
+  error: unknown,
+): error is { serialize: () => SerializedJsonRpcError } {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'serialize' in error &&
+    typeof error.serialize === 'function'
+  );
 }

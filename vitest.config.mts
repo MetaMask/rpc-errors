@@ -38,8 +38,8 @@ export default defineConfig({
 
         branches: 97.29,
         functions: 100,
-        lines: 99.17,
-        statements: 99.17,
+        lines: 99.18,
+        statements: 99.18,
       },
     },
 
