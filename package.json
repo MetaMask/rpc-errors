@@ -88,7 +88,7 @@
     "typedoc": "^0.23.28",
     "typescript": "~4.9.5"
   },
-  "packageManager": "yarn@4.1.1",
+  "packageManager": "yarn@4.17.1+sha256.471ffb15e0523663865bbf46a69e7d157ecf532412eb436c48dfab6e3f2abe88",
   "engines": {
     "node": "^18.20 || ^20.17 || >=22"
   },
