@@ -3,22 +3,27 @@
   "version": "7.0.3",
   "description": "Ethereum RPC and Provider errors",
   "keywords": [
-    "rpc",
-    "ethereum",
     "errors",
+    "ethereum",
+    "rpc",
     "utility"
   ],
   "homepage": "https://github.com/MetaMask/rpc-errors#readme",
   "bugs": {
     "url": "https://github.com/MetaMask/rpc-errors/issues"
   },
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/MetaMask/rpc-errors.git"
   },
-  "license": "MIT",
-  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
   "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -26,22 +31,21 @@
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "files": [
-    "dist"
-  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "scripts": {
     "build": "tsc --project tsconfig.build.json",
     "build:clean": "yarn build:only-clean && yarn build",
     "build:docs": "typedoc",
     "build:only-clean": "rimraf './dist' './tsconfig.build.tsbuildinfo'",
     "lint": "yarn lint:tsc && yarn lint:constraints && yarn lint:misc --check && yarn lint:dependencies --check && yarn lint:changelog",
-    "lint:changelog": "auto-changelog validate --prettier",
+    "lint:changelog": "auto-changelog validate --formatter oxfmt",
     "lint:constraints": "yarn constraints",
     "lint:dependencies": "depcheck && yarn dedupe",
-    "lint:fix": "yarn lint:constraints --fix && yarn lint:misc --write && yarn lint:dependencies && yarn lint:changelog",
-    "lint:misc": "prettier '**/*.json' '**/*.md' '**/*.yml' '!.yarnrc.yml' --ignore-path .gitignore --no-error-on-unmatched-pattern",
+    "lint:fix": "yarn lint:constraints --fix && yarn lint:misc --write && yarn lint:dependencies && yarn lint:changelog --fix",
+    "lint:misc": "oxfmt --ignore-path .gitignore",
     "lint:tsc": "tsc --noEmit",
     "prepack": "yarn build:clean",
     "test": "vitest",
@@ -57,29 +61,24 @@
   "devDependencies": {
     "@lavamoat/allow-scripts": "^5.1.1",
     "@lavamoat/preinstall-always-fail": "^3.0.2",
-    "@metamask/auto-changelog": "^3.4.3",
+    "@metamask/auto-changelog": "^7.1.0",
     "@types/lodash": "^4.17.20",
     "@types/node": "^22.13.14",
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vitest/coverage-istanbul": "^5.1.2",
     "@yarnpkg/types": "^4.0.0",
     "depcheck": "^1.4.7",
-    "prettier": "^2.7.1",
-    "prettier-plugin-packagejson": "^2.3.0",
+    "oxfmt": "^0.72.0",
     "rimraf": "^6.1.4",
     "typedoc": "^0.28.20",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
   },
-  "packageManager": "yarn@4.17.1+sha256.471ffb15e0523663865bbf46a69e7d157ecf532412eb436c48dfab6e3f2abe88",
   "engines": {
     "node": "^22.14.0 || ^24 || ^26"
   },
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
+  "packageManager": "yarn@4.17.1+sha256.471ffb15e0523663865bbf46a69e7d157ecf532412eb436c48dfab6e3f2abe88",
   "lavamoat": {
     "allowScripts": {
       "@lavamoat/preinstall-always-fail": false

@@ -112,7 +112,6 @@ response.error = serializeError(maybeAnError, fallbackError)
  * Classes
  */
 import { JsonRpcError, EthereumProviderError } from '@metamask/rpc-errors';
-
 /**
  * getMessageFromCode and errorCodes
  */
