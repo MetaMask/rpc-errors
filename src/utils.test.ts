@@ -1,4 +1,5 @@
-import { errorCodes, rpcErrors } from '.';
+import { describe, expect, it } from 'vitest';
+import { errorCodes, rpcErrors } from './index.js';
 import {
   invalidError0,
   invalidError1,
@@ -15,8 +16,8 @@ import {
   validError4,
   dummyMessage,
   dummyData,
-} from './__fixtures__';
-import { dataHasCause, getMessageFromCode, serializeError } from './utils';
+} from './__fixtures__/index.js';
+import { dataHasCause, getMessageFromCode, serializeError } from './utils.js';
 
 const rpcCodes = errorCodes.rpc;
 
@@ -326,6 +327,12 @@ describe('serializeError', () => {
     ).toThrow(
       'Must provide fallback error with integer number code and string message.',
     );
+  });
+});
+
+describe('getMessageFromCode', () => {
+  it('returns the fallback message for a valid code without a message', () => {
+    expect(getMessageFromCode(1234, 'fallback')).toBe('fallback');
   });
 });
 

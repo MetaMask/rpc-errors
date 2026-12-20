@@ -76,3 +76,8 @@ node_modules/
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# TypeScript build output and generated docs
+dist
+docs
+*.tsbuildinfo

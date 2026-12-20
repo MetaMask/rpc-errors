@@ -1,7 +1,7 @@
-import { JsonRpcError, EthereumProviderError } from './classes';
-import { errorCodes } from './error-constants';
-import type { OptionalDataWithOptionalCause } from './utils';
-import { getMessageFromCode } from './utils';
+import { JsonRpcError, EthereumProviderError } from './classes.js';
+import { errorCodes } from './error-constants.js';
+import type { OptionalDataWithOptionalCause } from './utils.js';
+import { getMessageFromCode } from './utils.js';
 
 type EthereumErrorOptions<Data extends OptionalDataWithOptionalCause> = {
   message?: string;

@@ -256,18 +256,14 @@ module.exports = defineConfig({
     // The package must specify the expected minimum Node versions
     workspace.set('engines.node', '^22.14.0 || ^24 || ^26');
 
-    // The package must provide the location of the CommonJS-compatible
+    // The package is ESM-only, and must provide the location of the JavaScript
     // entrypoint and its matching type declaration file.
-    workspace.set('main', './dist/index.cjs');
-    workspace.set('exports["."].require.default', './dist/index.cjs');
-    workspace.set('types', './dist/index.d.cts');
-    workspace.set('exports["."].require.types', './dist/index.d.cts');
-
-    // The package must provide the location of the ESM-compatible JavaScript
-    // entrypoint and its matching type declaration file.
-    workspace.set('module', './dist/index.mjs');
-    workspace.set('exports["."].import.default', './dist/index.mjs');
-    workspace.set('exports["."].import.types', './dist/index.d.mts');
+    workspace.set('type', 'module');
+    workspace.set('main', './dist/index.js');
+    workspace.set('types', './dist/index.d.ts');
+    workspace.unset('module');
+    workspace.set('exports["."].types', './dist/index.d.ts');
+    workspace.set('exports["."].default', './dist/index.js');
 
     // The package must export a `package.json` file.
     workspace.set('exports["./package.json"]', './package.json');
