@@ -88,8 +88,8 @@ export class JsonRpcError<
    * @returns A string representation of the serialized error.
    */
   toString(): string {
-    // `fast-safe-stringify` is CommonJS, so the default import is its
-    // `module.exports`, which has the function on `default`.
+    // `fast-safe-stringify` is CommonJS only, so the default import is its
+    // `module.exports`. The package sets `default` to the same function.
     return fastSafeStringify.default(this.serialize(), stringifyReplacer, 2);
   }
 }

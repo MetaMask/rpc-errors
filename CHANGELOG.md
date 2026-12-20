@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **BREAKING:** Drop support for Node.js v18, v20 and v23; require `^22.14.0 || ^24 || ^26` ([#186](https://github.com/MetaMask/rpc-errors/pull/186))
+- Bump `fast-safe-stringify` from `^2.0.6` to `^2.1.1` ([#177](https://github.com/MetaMask/rpc-errors/pull/177))
 
 ### Removed
 

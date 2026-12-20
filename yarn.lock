@@ -329,7 +329,7 @@ __metadata:
     "@vitest/coverage-istanbul": "npm:^5.1.2"
     "@yarnpkg/types": "npm:^4.0.0"
     depcheck: "npm:^1.4.7"
-    fast-safe-stringify: "npm:^2.0.6"
+    fast-safe-stringify: "npm:^2.1.1"
     prettier: "npm:^2.7.1"
     prettier-plugin-packagejson: "npm:^2.3.0"
     rimraf: "npm:^6.1.4"
@@ -1812,10 +1812,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fast-safe-stringify@npm:^2.0.6":
-  version: 2.0.7
-  resolution: "fast-safe-stringify@npm:2.0.7"
-  checksum: 10/052d1e60420fdd3ef989cf1c407408f13d75751a35dc4c3ee52f594e3ad68206bbcdd403140c4670654882d882a6b4911af56f0b1588b6efc73dade1ab1c369e
+"fast-safe-stringify@npm:^2.1.1":
+  version: 2.1.1
+  resolution: "fast-safe-stringify@npm:2.1.1"
+  checksum: 10/dc1f063c2c6ac9533aee14d406441f86783a8984b2ca09b19c2fe281f9ff59d315298bc7bc22fd1f83d26fe19ef2f20e2ddb68e96b15040292e555c5ced0c1e4
   languageName: node
   linkType: hard
 
