@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Export the `CustomErrorArg`, `EthereumErrorOptions`, `JsonRpcErrorsArg` and `ServerErrorOptions` types, which the error factories take as arguments ([#PR_DOCS](https://github.com/MetaMask/rpc-errors/pull/PR_DOCS))
+- Export the `CustomErrorArg`, `EthereumErrorOptions`, `JsonRpcErrorsArg` and `ServerErrorOptions` types, which the error factories take as arguments ([#184](https://github.com/MetaMask/rpc-errors/pull/184))
 
 ### Changed
 
