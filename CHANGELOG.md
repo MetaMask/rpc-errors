@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **BREAKING:** Drop support for Node.js v18, v20 and v23; require `^22.14.0 || ^24 || ^26` ([#186](https://github.com/MetaMask/rpc-errors/pull/186))
+
 ## [7.0.3]
 
 ### Changed
