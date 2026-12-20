@@ -427,7 +427,7 @@ __metadata:
     eslint-plugin-n: "npm:^18.6.0"
     fast-safe-stringify: "npm:^2.1.1"
     oxfmt: "npm:^0.72.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.85.0"
     oxlint-tsgolint: "npm:^7.0.2002"
     rimraf: "npm:^6.1.4"
     typedoc: "npm:^0.28.20"
@@ -3719,7 +3719,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"oxlint@npm:^1.98.0":
+"oxlint@npm:^1.85.0":
   version: 1.98.0
   resolution: "oxlint@npm:1.98.0"
   dependencies:

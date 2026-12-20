@@ -20,7 +20,7 @@ export default createConfig({
     },
 
     {
-      files: ['**/*.js', '**/*.cjs', '**/*.cts'],
+      files: ['**/*.cjs', '**/*.cts'],
       extends: [nodejs, commonjs],
       rules: {
         'import/unambiguous': 'off',

@@ -76,7 +76,7 @@
     "depcheck": "^1.4.7",
     "eslint-plugin-n": "^18.6.0",
     "oxfmt": "^0.72.0",
-    "oxlint": "^1.98.0",
+    "oxlint": "^1.85.0",
     "oxlint-tsgolint": "^7.0.2002",
     "rimraf": "^6.1.4",
     "typedoc": "^0.28.20",
