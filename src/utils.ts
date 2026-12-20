@@ -1,14 +1,7 @@
-import type {
-  Json,
-  JsonRpcError as SerializedJsonRpcError,
-  RuntimeObject,
-} from '@metamask/utils';
-import {
-  hasProperty,
-  isValidJson,
-  isObject,
-  isJsonRpcError,
-} from '@metamask/utils';
+import type { Json, RuntimeObject } from '@metamask/type-utils';
+import { hasProperty, isObject } from '@metamask/type-utils';
+import type { JsonRpcError as SerializedJsonRpcError } from '@metamask/utils';
+import { isJsonRpcError, isValidJson } from '@metamask/utils';
 
 import { errorCodes, errorValues } from './error-constants.js';
 

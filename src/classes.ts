@@ -1,8 +1,6 @@
-import type {
-  Json,
-  JsonRpcError as SerializedJsonRpcError,
-} from '@metamask/utils';
-import { hasProperty, isPlainObject } from '@metamask/utils';
+import type { Json } from '@metamask/type-utils';
+import { hasProperty, isPlainObject } from '@metamask/type-utils';
+import type { JsonRpcError as SerializedJsonRpcError } from '@metamask/utils';
 import fastSafeStringify from 'fast-safe-stringify';
 
 import type { OptionalDataWithOptionalCause } from './utils.js';
