@@ -6,6 +6,7 @@
     "@types/*",
     "@yarnpkg/*",
     "clipanion",
+    "eslint-plugin-n",
     "rimraf",
     "ts-node",
     "typedoc",

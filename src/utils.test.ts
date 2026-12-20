@@ -288,7 +288,7 @@ describe('serializeError', () => {
 
   it('serializes error with serialize() method', () => {
     class MockClass {
-      serialize() {
+      serialize(): { code: number; message: string } {
         return { code: 1, message: 'foo' };
       }
     }
@@ -308,7 +308,7 @@ describe('serializeError', () => {
   it('removes non JSON-serializable props on cause', () => {
     const error = new Error('foo');
     // @ts-expect-error Intentionally using wrong type
-    error.message = () => undefined;
+    error.message = (): undefined => undefined;
     const result = serializeError(error);
     expect(result).toStrictEqual({
       code: errorCodes.rpc.internal,

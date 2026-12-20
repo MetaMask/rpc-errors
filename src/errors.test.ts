@@ -9,8 +9,30 @@ import {
   SERVER_ERROR_CODE,
   CUSTOM_ERROR_CODE,
 } from './__fixtures__/index.js';
+import type { JsonRpcError } from './index.js';
 import { rpcErrors, providerErrors, errorCodes } from './index.js';
+import type { OptionalDataWithOptionalCause } from './utils.js';
 import { getMessageFromCode, JSON_RPC_SERVER_ERROR_MESSAGE } from './utils.js';
+
+/**
+ * An error factory of `rpcErrors` or `providerErrors`, typed so the tests can
+ * call it with options that its own types reject, such as a `null` message.
+ */
+type ErrorFactory = (options: {
+  message: null;
+  data: Record<string, unknown>;
+}) => JsonRpcError<OptionalDataWithOptionalCause>;
+
+// Type assertion: `Object.entries` widens the keys to `string`, and the
+// factories are called with a `null` message on purpose.
+const rpcErrorFactories = Object.entries(rpcErrors).filter(
+  ([key]) => key !== 'server',
+) as unknown as [keyof typeof errorCodes.rpc, ErrorFactory][];
+
+// Type assertion: see `rpcErrorFactories`.
+const providerErrorFactories = Object.entries(providerErrors).filter(
+  ([key]) => key !== 'custom',
+) as unknown as [keyof typeof errorCodes.provider, ErrorFactory][];
 
 describe('rpcErrors.invalidInput', () => {
   it('accepts a single string argument where appropriate', () => {
@@ -92,43 +114,36 @@ describe('rpcErrors.server', () => {
       data: Object.assign({}, dummyData),
     });
 
-    expect(error.code <= -32000 && error.code >= -32099).toBe(true);
+    expect(error.code).toBeLessThanOrEqual(-32000);
+    expect(error.code).toBeGreaterThanOrEqual(-32099);
     expect(error.message).toBe(JSON_RPC_SERVER_ERROR_MESSAGE);
   });
 });
 
 describe('rpcErrors', () => {
-  it.each(Object.entries(rpcErrors).filter(([key]) => key !== 'server'))(
+  it.each(rpcErrorFactories)(
     '%s returns appropriate value',
-    (key, value) => {
-      const createError = value as any;
+    (key, createError) => {
       const error = createError({
         message: null,
         data: Object.assign({}, dummyData),
       });
-      // @ts-expect-error TypeScript does not like indexing into this with the key
       const rpcCode = errorCodes.rpc[key];
-      expect(
-        Object.values(errorCodes.rpc).includes(error.code) ||
-          (error.code <= -32000 && error.code >= -32099),
-      ).toBe(true);
       expect(error.code).toBe(rpcCode);
       expect(error.message).toBe(getMessageFromCode(rpcCode));
     },
   );
 
-  it.each(Object.entries(rpcErrors).filter(([key]) => key !== 'server'))(
+  it.each(rpcErrorFactories)(
     '%s propagates data.cause if set',
-    (key, value) => {
-      const createError = value as any;
+    (key, createError) => {
       const error = createError({
         message: null,
         data: Object.assign({}, dummyDataWithCause),
       });
-      // @ts-expect-error TypeScript does not like indexing into this with the key
       const rpcCode = errorCodes.rpc[key];
       expect(error.message).toBe(getMessageFromCode(rpcCode));
-      expect(error.cause.message).toBe(dummyMessage);
+      expect(error.cause).toHaveProperty('message', dummyMessage);
     },
   );
 
@@ -175,34 +190,31 @@ describe('rpcErrors', () => {
 });
 
 describe('providerErrors', () => {
-  it.each(Object.entries(providerErrors).filter(([key]) => key !== 'custom'))(
+  it.each(providerErrorFactories)(
     '%s returns appropriate value',
-    (key, value) => {
-      const createError = value as any;
+    (key, createError) => {
       const error = createError({
         message: null,
         data: Object.assign({}, dummyData),
       });
-      // @ts-expect-error TypeScript does not like indexing into this with the key
       const providerCode = errorCodes.provider[key];
-      expect(error.code >= 1000 && error.code < 5000).toBe(true);
+      expect(error.code).toBeGreaterThanOrEqual(1000);
+      expect(error.code).toBeLessThan(5000);
       expect(error.code).toBe(providerCode);
       expect(error.message).toBe(getMessageFromCode(providerCode));
     },
   );
 
-  it.each(Object.entries(providerErrors).filter(([key]) => key !== 'custom'))(
+  it.each(providerErrorFactories)(
     '%s propagates data.cause if set',
-    (key, value) => {
-      const createError = value as any;
+    (key, createError) => {
       const error = createError({
         message: null,
         data: Object.assign({}, dummyDataWithCause),
       });
-      // @ts-expect-error TypeScript does not like indexing into this with the key
       const providerCode = errorCodes.provider[key];
       expect(error.message).toBe(getMessageFromCode(providerCode));
-      expect(error.cause.message).toBe(dummyMessage);
+      expect(error.cause).toHaveProperty('message', dummyMessage);
     },
   );
 
@@ -212,7 +224,8 @@ describe('providerErrors', () => {
       message: CUSTOM_ERROR_MESSAGE,
       data: Object.assign({}, dummyData),
     });
-    expect(error.code >= 1000 && error.code < 5000).toBe(true);
+    expect(error.code).toBeGreaterThanOrEqual(1000);
+    expect(error.code).toBeLessThan(5000);
     expect(error.code).toBe(CUSTOM_ERROR_CODE);
     expect(error.message).toBe(CUSTOM_ERROR_MESSAGE);
   });
